@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechCore Solutions | Registro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body class="auth-page">
+  <main class="auth-shell auth-shell-wide">
+    <section class="auth-card">
+      <div class="auth-brand">
+        <span class="brand-mark">TC</span>
+        <div>
+          <strong>TechCore Solutions</strong>
+          <small>Crear cuenta cliente</small>
+        </div>
+      </div>
+
+      <h1>Registro</h1>
+      <p>Crea tu cuenta de cliente para comprar y dar seguimiento a tus pedidos.</p>
+
+      <form class="auth-form auth-form-grid" data-auth="register" autocomplete="on">
+        <label>
+          Nombre completo
+          <input type="text" name="nombre" required placeholder="Nombre y apellidos" />
+        </label>
+        <label>
+          Correo
+          <input type="email" name="email" required placeholder="correo@dominio.com" />
+        </label>
+        <label>
+          Teléfono
+          <input type="text" name="telefono" required placeholder="555 123 4567" />
+        </label>
+        <label class="full-span">
+          Dirección
+          <input type="text" name="direccion" required placeholder="Calle, número, colonia" />
+        </label>
+        <label>
+          Contraseña
+          <input type="password" name="password" required placeholder="Crea una contraseña" />
+        </label>
+        <label>
+          Confirmar contraseña
+          <input type="password" name="password_confirm" required placeholder="Repite la contraseña" />
+        </label>
+        <div class="form-message full-span" data-auth-message></div>
+        <button class="btn btn-dark btn-full full-span" type="submit">Crear cuenta</button>
+      </form>
+
+      <div class="auth-links">
+        <a href="login.html">Ya tengo cuenta</a>
+        <a href="../index.html">Volver al inicio</a>
+      </div>
+    </section>
+
+    <aside class="auth-panel auth-panel-alt">
+      <p class="eyebrow">Alta de cliente</p>
+      <h2>Registro listo para comprar</h2>
+      <p>Tu cuenta queda preparada para catálogo, carrito y seguimiento de pedidos.</p>
+      <ul>
+        <li>Validación clara y rápida.</li>
+        <li>Datos listos para tus compras.</li>
+        <li>Historial de pedidos desde tu perfil.</li>
+      </ul>
+    </aside>
+  </main>
+  <script src="../assets/js/app.js"></script>
+</body>
+</html>

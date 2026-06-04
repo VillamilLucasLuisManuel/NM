@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechCore Solutions | Dueño</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body class="dashboard-page page-owner">
+  <header class="dashboard-topbar dashboard-topbar-owner">
+    <a class="brand" href="../index.html"><span class="brand-mark">TC</span><span class="brand-text"><strong>TechCore</strong><small>Dueño</small></span></a>
+    <nav class="dashboard-nav">
+      <a href="#metricas">Métricas</a>
+      <a href="#productos">Productos</a>
+      <a href="#pedidos">Pedidos</a>
+      <a href="#clientes">Clientes</a>
+    </nav>
+    <a class="btn btn-light" href="login.html">Cerrar</a>
+  </header>
+
+  <main class="dashboard-layout dashboard-layout-owner">
+    <aside class="dashboard-sidebar owner-sidebar">
+      <h1>Panel dueño</h1>
+      <p>Control total de inventario, pedidos, clientes y reportes.</p>
+      <div class="sidebar-stats owner-stats">
+        <article><strong>$128k</strong><span>Ventas</span></article>
+        <article><strong>42</strong><span>Pedidos</span></article>
+        <article><strong>08</strong><span>Alertas stock</span></article>
+      </div>
+    </aside>
+
+    <section class="dashboard-content owner-content">
+      <article class="panel-card owner-crud-panel" id="gestor-productos">
+        <div class="section-heading">
+          <p>Operación</p>
+          <h2>Alta y edición de productos</h2>
+        </div>
+        <form id="product-form" class="owner-form">
+          <input type="hidden" id="product-id" value="">
+          <div class="owner-form-grid">
+            <label>SKU<input type="text" id="product-sku" placeholder="SKU-001" required></label>
+            <label>Nombre<input type="text" id="product-name" placeholder="Nombre del producto" required></label>
+            <label>Categoría<input type="number" id="product-category" min="1" placeholder="1" required></label>
+            <label>Marca<input type="number" id="product-brand" min="1" placeholder="1" required></label>
+            <label>Precio<input type="number" id="product-price" min="0" step="0.01" placeholder="0.00" required></label>
+            <label>Stock<input type="number" id="product-stock" min="0" step="1" placeholder="0" required></label>
+            <label class="owner-form-full">Imagen URL<input type="text" id="product-image" placeholder="https://... o dejar vacío"></label>
+            <label class="owner-form-full">Descripción<textarea id="product-description" rows="3" placeholder="Descripción breve del producto"></textarea></label>
+          </div>
+          <div class="owner-form-actions">
+            <button type="submit" class="btn btn-dark">Guardar producto</button>
+            <button type="button" class="btn btn-light" id="product-reset">Limpiar</button>
+          </div>
+        </form>
+      </article>
+
+      <article class="panel-card" id="metricas">
+        <div class="section-heading">
+          <p>Operación</p>
+          <h2>Indicadores en tiempo real</h2>
+        </div>
+        <div class="metrics-grid" id="owner-kpis">
+          <div><strong>96%</strong><span>Pedidos pagados</span></div>
+          <div><strong>14</strong><span>Productos top</span></div>
+          <div><strong>07</strong><span>Reabastecimientos</span></div>
+          <div><strong>03</strong><span>Cancelaciones</span></div>
+        </div>
+      </article>
+
+      <article class="panel-card" id="ventas">
+        <div class="section-heading">
+          <p>Ventas</p>
+          <h2>Resumen comercial</h2>
+        </div>
+        <div class="sales-grid" id="sales-grid">
+          <div class="sales-card accent"><strong id="sales-total">$128k</strong><span>Ventas totales</span></div>
+          <div class="sales-card"><strong id="sales-orders">42</strong><span>Pedidos emitidos</span></div>
+          <div class="sales-card"><strong id="sales-stock">08</strong><span>Alertas stock</span></div>
+          <div class="sales-card"><strong id="sales-avg">$2.9k</strong><span>Ticket promedio</span></div>
+        </div>
+      </article>
+
+      <article class="panel-card" id="analitica-owner">
+        <div class="section-heading">
+          <p>Análisis</p>
+          <h2>Lectura rápida de negocio</h2>
+        </div>
+        <div class="analytics-grid analytics-grid-owner" id="owner-analytics"></div>
+      </article>
+
+      <article class="panel-card" id="productos">
+        <div class="section-heading">
+          <p>Inventario</p>
+          <h2>CRUD de productos</h2>
+        </div>
+        <div class="table-shell">
+          <table>
+            <thead>
+              <tr><th>SKU</th><th>Producto</th><th>Stock</th><th>Precio</th><th>Estado</th><th>Acciones</th></tr>
+            </thead>
+            <tbody id="owner-products-table"></tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="panel-card" id="pedidos">
+        <div class="section-heading">
+          <p>Pedidos</p>
+          <h2>Cambio de estado controlado</h2>
+        </div>
+        <div class="orders-list" id="owner-orders-list"></div>
+      </article>
+
+      <article class="panel-card" id="clientes">
+        <div class="section-heading">
+          <p>Clientes</p>
+          <h2>Gestión de cuentas y soporte</h2>
+        </div>
+        <div class="table-shell">
+          <table>
+            <thead>
+              <tr><th>Usuario</th><th>Nombre</th><th>Correo</th><th>Rol</th></tr>
+            </thead>
+            <tbody id="owner-clients-table"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script src="../assets/js/app.js"></script>
+</body>
+</html>

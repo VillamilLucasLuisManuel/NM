@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechCore Solutions | Cliente</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body class="dashboard-page page-client">
+  <header class="dashboard-topbar">
+    <a class="brand" href="../index.html"><span class="brand-mark">TC</span><span class="brand-text"><strong>TechCore</strong><small>Cliente</small></span></a>
+    <nav class="dashboard-nav">
+      <a href="#catalogo">Catálogo</a>
+      <a href="#carrito">Carrito</a>
+      <a href="#pedidos">Pedidos</a>
+      <a href="#perfil">Perfil</a>
+    </nav>
+    <a class="btn btn-light" href="login.html">Salir</a>
+  </header>
+
+  <main class="dashboard-layout">
+    <aside class="dashboard-sidebar">
+      <h1>Tu cuenta</h1>
+      <p>Compra, rastrea y administra tus pedidos con una interfaz clara.</p>
+      <div class="sidebar-links">
+        <a class="btn btn-light" href="productos.html">Ventana productos</a>
+        <a class="btn btn-light" href="carrito.html">Ventana carrito</a>
+        <a class="btn btn-light" href="ofertas.html">Ventana ofertas</a>
+      </div>
+      <div class="sidebar-stats">
+        <article><strong>12</strong><span>Productos vistos</span></article>
+        <article><strong>03</strong><span>Pedidos activos</span></article>
+        <article><strong>09</strong><span>Favoritos</span></article>
+      </div>
+    </aside>
+
+    <section class="dashboard-content">
+      <article class="panel-card" id="catalogo">
+        <div class="section-heading">
+          <p>Catálogo</p>
+          <h2>Productos listos para comprar</h2>
+        </div>
+        <div class="products-grid products-grid-client" id="client-products-grid"></div>
+      </article>
+
+      <article class="panel-card" id="carrito">
+        <div class="section-heading">
+          <p>Carrito</p>
+          <h2>Resumen de compra</h2>
+        </div>
+        <div class="checkout-grid">
+          <div class="cart-list" id="cart-list">
+            <p class="placeholder">Aún no agregas productos.</p>
+          </div>
+          <aside class="checkout-card">
+            <div class="checkout-line"><span>Subtotal</span><strong id="cart-subtotal">$0</strong></div>
+            <div class="checkout-line"><span>Envío</span><strong id="cart-shipping">$0</strong></div>
+            <div class="checkout-line total"><span>Total</span><strong id="cart-total">$0</strong></div>
+
+            <label class="checkout-label">Método de pago</label>
+            <div class="payment-methods">
+              <button type="button" class="payment-method active" data-payment="card">Tarjeta</button>
+              <button type="button" class="payment-method" data-payment="transfer">Transferencia</button>
+              <button type="button" class="payment-method" data-payment="cash">Efectivo</button>
+            </div>
+
+            <button class="btn btn-dark btn-full" type="button" id="checkout-btn">Finalizar compra</button>
+            <p class="placeholder">El pedido se crea como pendiente y el stock se descuenta al marcarlo como pagado.</p>
+          </aside>
+        </div>
+      </article>
+
+      <article class="panel-card" id="pedidos">
+        <div class="section-heading">
+          <p>Pedidos</p>
+          <h2>Historial y estado</h2>
+        </div>
+        <div class="orders-list" id="orders-list"></div>
+      </article>
+
+      <article class="panel-card" id="analitica">
+        <div class="section-heading">
+          <p>Análisis</p>
+          <h2>Tu comportamiento de compra</h2>
+        </div>
+        <div class="analytics-grid" id="client-analytics"></div>
+      </article>
+
+      <article class="panel-card" id="perfil">
+        <div class="section-heading">
+          <p>Perfil</p>
+          <h2>Datos de cliente</h2>
+        </div>
+        <form class="profile-form" data-profile="client">
+          <label>Nombre<input type="text" name="nombre" /></label>
+          <label>Correo<input type="email" name="email" /></label>
+          <label>Teléfono<input type="text" name="telefono" /></label>
+          <button class="btn btn-dark" type="submit">Guardar cambios</button>
+        </form>
+      </article>
+    </section>
+  </main>
+
+  <script src="../assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" role="img" aria-label="Network">
+  <defs>
+    <linearGradient id="net-g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#dcfce7" />
+      <stop offset="100%" stop-color="#bbf7d0" />
+    </linearGradient>
+  </defs>
+  <rect width="360" height="240" rx="28" fill="url(#net-g)" />
+  <rect x="78" y="70" width="204" height="100" rx="18" fill="#0f172a" opacity="0.9" />
+  <g fill="#f8fafc">
+    <circle cx="140" cy="120" r="10" />
+    <circle cx="180" cy="120" r="10" />
+    <circle cx="220" cy="120" r="10" />
+  </g>
+  <rect x="104" y="150" width="152" height="8" rx="4" fill="#22c55e" />
+</svg>

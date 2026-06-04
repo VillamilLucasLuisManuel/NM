@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechCore Solutions | Productos</title>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body class="page-products">
+  <header class="topbar">
+    <a class="brand" href="../index.html"><span class="brand-mark">TC</span><span class="brand-text"><strong>TechCore</strong></span></a>
+    <nav>
+      <a href="cliente.html">Mi cuenta</a>
+      <a href="carrito.html">Carrito</a>
+      <a href="ofertas.html">Ofertas</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="panel-card">
+      <div class="section-heading">
+        <p>Explorar</p>
+        <h2>Productos</h2>
+      </div>
+
+      <div class="filters">
+        <input id="site-search" type="search" placeholder="Buscar productos..." />
+        <select id="category-filter">
+          <option value="">Todas las categorías</option>
+        </select>
+      </div>
+
+      <div class="products-grid" id="products-grid"></div>
+    </section>
+  </main>
+
+  <script src="../assets/js/app.js"></script>
+  <script>
+    (function(){
+      // load categories into filter
+      apiRequest('home').then(data => {
+        if (data && Array.isArray(data.categorias)) {
+          const sel = document.getElementById('category-filter');
+          data.categorias.forEach(c => {
+            const opt = document.createElement('option');
+            opt.value = c.id_categoria;
+            opt.textContent = c.nombre;
+            sel.appendChild(opt);
+          });
+        }
+      });
+
+      document.getElementById('category-filter').addEventListener('change', async (e) => {
+        const id = e.target.value || null;
+        const resp = await apiRequest('catalogo', { id_categoria: id, limite: 50 }, 'POST');
+        const grid = document.getElementById('products-grid');
+        if (resp && Array.isArray(resp.productos)) {
+          grid.innerHTML = resp.productos.map(item => `
+            <article class="product-card">
+              <div class="product-visual"><img src="${resolveProductImage(item)}" alt="${item.nombre}"></div>
+              <h3>${item.nombre}</h3>
+              <p class="product-meta">${item.categoria} · ${item.marca}</p>
+              <div class="product-price">${money(item.precio)}</div>
+              <div class="product-actions">
+                <button class="btn btn-accent" data-buy="${item.id_producto}">Agregar</button>
+                <button class="btn btn-light" data-details="${item.id_producto}">Ver</button>
+              </div>
+            </article>
+          `).join('');
+        }
+      });
+
+      // wire search quick filter
+      document.getElementById('site-search').addEventListener('input', (e) => {
+        const q = e.target.value.trim().toLowerCase();
+        const cards = [...document.querySelectorAll('.product-card')];
+        cards.forEach(card => {
+          card.style.display = !q || card.textContent.toLowerCase().includes(q) ? '' : 'none';
+        });
+      });
+
+      // initial load
+      cargarHomeDesdeApi();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="TechCore Solutions: tienda de hardware y cómputo con acceso para cliente, vendedor y dueño." />
+  <title>TechCore Solutions | Inicio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body class="page-home">
+  <header class="site-header">
+    <div class="top-bar">
+      <a class="brand" href="index.html" aria-label="TechCore Solutions inicio">
+        <span class="brand-mark">TC</span>
+        <span class="brand-text">
+          <strong>TechCore</strong>
+          <small>Solutions</small>
+        </span>
+      </a>
+
+      <form class="search-shell" role="search" aria-label="Buscar productos">
+        <input type="search" id="site-search" placeholder="Buscar procesadores, laptops, GPUs, accesorios..." />
+        <button type="submit" aria-label="Buscar">
+          <span>⌕</span>
+        </button>
+      </form>
+
+      <div class="header-tools">
+        <a href="vistas/login.html" class="tool-link">Mi cuenta</a>
+        <a href="vistas/cliente.html" class="tool-icon" aria-label="Carrito y pedidos">🛒</a>
+      </div>
+    </div>
+
+    <div class="sub-bar">
+      <div class="location-pill">
+        <span>📍</span>
+        <strong>Enviar a Código Postal 72000</strong>
+      </div>
+
+      <nav class="sub-nav" aria-label="Navegación secundaria">
+        <a href="#categorias">Categorías</a>
+        <a href="#ofertas">Ofertas</a>
+        <a href="#historial">Historial</a>
+      </nav>
+
+      <div class="account-links">
+        <a href="vistas/login.html">Iniciar sesión</a>
+        <a href="vistas/registro.html" class="account-cta">Crear cuenta</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-band" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Campaña destacada · hardware premium</p>
+        <h1 id="hero-title"><span class="hero-highlight">60% OFF</span> en componentes para armar o renovar tu equipo</h1>
+        <p class="hero-text">Una experiencia de compra viva, rápida y segura para cliente, vendedor y dueño. Stock, pedidos y panel operativo en un mismo sistema.</p>
+        <div class="hero-actions">
+          <a class="btn btn-dark" href="vistas/cliente.html">Comprar ahora</a>
+          <a class="btn btn-light" href="vistas/dueno.html">Panel dueño</a>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="float-card main-device">
+          <div class="device-screen"></div>
+        </div>
+        <div class="float-card card-small card-a"></div>
+        <div class="float-card card-small card-b"></div>
+        <div class="float-badge">Entrega rápida</div>
+      </div>
+    </section>
+
+    <section class="quick-access" aria-label="Accesos rápidos">
+      <a class="quick-item" href="#ofertas"><span>🏷️</span><strong>Cupones</strong></a>
+      <a class="quick-item" href="#categorias"><span>🚚</span><strong>Envío gratis</strong></a>
+      <a class="quick-item" href="vistas/dueno.html"><span>💳</span><strong>Crédito</strong></a>
+      <a class="quick-item" href="vistas/cliente.html"><span>🧾</span><strong>Mis compras</strong></a>
+      <a class="quick-item" href="vistas/login.html"><span>🛡️</span><strong>Acceso</strong></a>
+    </section>
+
+    <section class="section-shell" id="categorias">
+      <div class="section-heading">
+        <p>Explora</p>
+        <h2>Categorías con ritmo comercial</h2>
+      </div>
+      <div class="category-strip" id="category-strip"></div>
+    </section>
+
+    <section class="section-shell section-muted" id="ofertas">
+      <div class="section-heading">
+        <p>Productos destacados</p>
+        <h2>Tarjetas con contraste, aire y conversión</h2>
+      </div>
+      <div class="products-grid" id="products-grid"></div>
+    </section>
+
+    <section class="section-shell" id="historial">
+      <div class="info-panel">
+        <div>
+          <p class="panel-label">Regla crítica</p>
+          <h2>El stock se descuenta cuando el pedido pasa a pagado</h2>
+        </div>
+        <p>Se evita restar inventario en pedidos pendientes para no contaminar la operación con carritos abandonados o compras no confirmadas.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <section>
+        <h3>Corporativo</h3>
+        <a href="#">Quiénes somos</a>
+        <a href="#">Trabaja con nosotros</a>
+        <a href="#">Cobertura</a>
+      </section>
+      <section>
+        <h3>Ayuda</h3>
+        <a href="#">Términos y condiciones</a>
+        <a href="#">Privacidad</a>
+        <a href="#">Soporte legal</a>
+      </section>
+      <section>
+        <h3>Confianza</h3>
+        <div class="trust-badges">
+          <span>VISA</span>
+          <span>MC</span>
+          <span>AMEX</span>
+          <span>SSL</span>
+        </div>
+      </section>
+      <section>
+        <h3>Contacto</h3>
+        <a href="vistas/login.html">Iniciar sesión</a>
+        <a href="vistas/registro.html">Registrarme</a>
+        <a href="vistas/cliente.html">Mi cuenta</a>
+      </section>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 TechCore Solutions. Todos los derechos reservados.</p>
+      <div class="footer-social">
+        <a href="#">Instagram</a>
+        <a href="#">Facebook</a>
+        <a href="#">X</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

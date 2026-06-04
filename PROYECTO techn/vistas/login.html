@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechCore Solutions | Iniciar sesión</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body class="auth-page">
+  <main class="auth-shell">
+    <section class="auth-card">
+      <div class="auth-brand">
+        <span class="brand-mark">TC</span>
+        <div>
+          <strong>TechCore Solutions</strong>
+          <small>Acceso seguro</small>
+        </div>
+      </div>
+
+      <h1>Inicia sesión</h1>
+      <p>Entra con tu cuenta para acceder a tu panel.</p>
+
+      <form class="auth-form" data-auth="login" autocomplete="on">
+        <label>
+          Correo electrónico
+          <input type="email" name="email" required placeholder="correo@dominio.com" />
+        </label>
+        <label>
+          Contraseña
+          <input type="password" name="password" required placeholder="Tu contraseña" />
+        </label>
+        <div class="form-message" data-auth-message></div>
+        <button class="btn btn-dark btn-full" type="submit">Entrar</button>
+      </form>
+
+      <div class="auth-links">
+        <a href="registro.html">Crear cuenta cliente</a>
+        <a href="../index.html">Volver al inicio</a>
+      </div>
+    </section>
+
+    <aside class="auth-panel">
+      <p class="eyebrow">Seguridad y contexto</p>
+      <h2>Acceso seguro a tu panel</h2>
+      <p>Usa tu correo y contraseña para entrar y continuar tu experiencia.</p>
+      <ul>
+        <li>Acceso rápido y protegido.</li>
+        <li>Vista adaptada a tu perfil.</li>
+        <li>Continuidad en tus pedidos y compras.</li>
+      </ul>
+    </aside>
+  </main>
+  <script src="../assets/js/app.js"></script>
+</body>
+</html>

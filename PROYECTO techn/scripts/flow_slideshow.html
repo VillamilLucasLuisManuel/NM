@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Demo E2E — Slideshow</title>
+  <style>
+    html,body{height:100%;margin:0;background:#111;color:#fff;font-family:Arial,Helvetica,sans-serif}
+    .wrap{height:100%;display:flex;flex-direction:column}
+    .stage{flex:1;display:flex;align-items:center;justify-content:center;background:#000}
+    img{max-width:100%;max-height:100%;object-fit:contain}
+    .controls{display:flex;gap:8px;padding:10px;background:rgba(0,0,0,.6);align-items:center}
+    .controls button,input{padding:8px 10px;border-radius:6px;border:0;background:#222;color:#fff}
+    .controls input[type=number]{width:80px}
+    .meta{margin-left:12px;font-size:14px;color:#ddd}
+    a.link{color:#9cf;text-decoration:none}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="stage">
+      <img id="slide" alt="captura" src="" />
+    </div>
+
+    <div class="controls">
+      <button id="prev">◀ Anterior</button>
+      <button id="play">▶ Reproducir</button>
+      <button id="next">Siguiente ▶</button>
+      <label class="meta">Intervalo (s): <input id="interval" type="number" min="1" value="2" /></label>
+      <button id="fullscreen">Pantalla completa</button>
+      <a id="download" class="link" href="#" download="demo_flow.png">Descargar imagen</a>
+      <div style="flex:1"></div>
+      <div class="meta">Imágenes: <span id="count">0</span> · Índice: <span id="index">0</span></div>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      const images = [
+        '/flow_step1_catalog.png',
+        '/flow_step2_added_to_cart.png',
+        '/flow_step3_cart.png',
+        '/flow_step4_checkout.png',
+        '/flow_step5_dueno.png'
+      ];
+      const imgEl = document.getElementById('slide');
+      const idxEl = document.getElementById('index');
+      const cntEl = document.getElementById('count');
+      const dl = document.getElementById('download');
+      let i = 0; let timer = null;
+      cntEl.textContent = images.length;
+
+      function show(n){
+        if (!images.length) return;
+        i = ((n % images.length) + images.length) % images.length;
+        imgEl.src = images[i];
+        idxEl.textContent = (i+1) + '/' + images.length;
+        dl.href = images[i];
+        dl.download = images[i].split('/').pop();
+      }
+
+      function play(){
+        const s = Math.max(1, parseFloat(document.getElementById('interval').value) || 2) * 1000;
+        timer = setInterval(()=> show(i+1), s);
+        document.getElementById('play').textContent = '⏸ Pausa';
+      }
+      function stop(){
+        clearInterval(timer); timer = null; document.getElementById('play').textContent = '▶ Reproducir';
+      }
+
+      document.getElementById('prev').addEventListener('click', ()=>{ stop(); show(i-1); });
+      document.getElementById('next').addEventListener('click', ()=>{ stop(); show(i+1); });
+      document.getElementById('play').addEventListener('click', ()=>{ if(timer) stop(); else play(); });
+      document.getElementById('interval').addEventListener('change', ()=>{ if(timer){ stop(); play(); } });
+      document.getElementById('fullscreen').addEventListener('click', ()=>{
+        const el = document.documentElement;
+        if(!document.fullscreenElement){ el.requestFullscreen?.(); } else { document.exitFullscreen?.(); }
+      });
+
+      // preload and show first available
+      (async function preload(){
+        for(let j=0;j<images.length;j++){
+          try{ await fetch(images[j], {method:'HEAD'}); } catch(e){ images.splice(j,1); j--; }
+        }
+        if(images.length===0){ imgEl.alt='No se encontraron imágenes en la raíz del servidor.'; return; }
+        show(0);
+      })();
+
+      // keyboard
+      window.addEventListener('keydown', (e)=>{
+        if(e.key==='ArrowLeft') { stop(); show(i-1); }
+        if(e.key==='ArrowRight') { stop(); show(i+1); }
+        if(e.key===' ') { e.preventDefault(); if(timer) stop(); else play(); }
+      });
+    })();
+  </script>
+</body>
+</html>

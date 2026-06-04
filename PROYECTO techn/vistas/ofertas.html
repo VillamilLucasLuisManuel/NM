@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechCore Solutions | Ofertas</title>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body class="page-offers">
+  <header class="topbar">
+    <a class="brand" href="../index.html"><span class="brand-mark">TC</span><span class="brand-text"><strong>TechCore</strong></span></a>
+    <nav>
+      <a href="productos.html">Productos</a>
+      <a href="carrito.html">Carrito</a>
+      <a href="cliente.html">Mi cuenta</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="panel-card">
+      <div class="section-heading">
+        <p>Ofertas</p>
+        <h2>Productos en oferta</h2>
+      </div>
+
+      <div class="products-grid" id="products-grid"></div>
+    </section>
+  </main>
+
+  <script src="../assets/js/app.js"></script>
+  <script>
+    (function(){
+      // carga productos y filtra por etiqueta / destacado
+      apiRequest('home').then(data => {
+        const grid = document.getElementById('products-grid');
+        if (data && Array.isArray(data.productos)) {
+          grid.innerHTML = data.productos.filter(p => p.destacado || (p.nombre && p.nombre.toLowerCase().includes('oferta'))).map(item => `
+            <article class="product-card">
+              <div class="product-visual"><img src="${resolveProductImage(item)}" alt="${item.nombre}"></div>
+              <h3>${item.nombre}</h3>
+              <p class="product-meta">${item.categoria} · ${item.marca}</p>
+              <div class="product-price">${money(item.precio)}</div>
+              <div class="product-actions">
+                <button class="btn btn-accent" data-buy="${item.id_producto}">Agregar</button>
+                <button class="btn btn-light" data-details="${item.id_producto}">Ver</button>
+              </div>
+            </article>
+          `).join('');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
